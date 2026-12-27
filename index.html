@@ -6,13 +6,11 @@
   <title>Rajam Sarva Hitha Trust — Serving Rajam with Compassion</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <meta name="theme-color" content="#0f766e" />
-  <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', 'Noto Sans Telugu', sans-serif; }
-    .telugu { font-family: 'Noto Sans Telugu', 'Inter', sans-serif; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
@@ -29,10 +27,10 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="langToggle" onclick="toggleLanguage()" class="bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-semibold px-3 py-1.5 rounded-full transition">
+        <button type="button" id="langToggle" onclick="toggleLanguage()" class="bg-white/20 hover:bg-white/30 border border-white/40 text-xs font-semibold px-3 py-1.5 rounded-full transition cursor-pointer">
           తెలుగు
         </button>
-        <a href="tel:+919959532127" class="hidden sm:inline-flex items-center gap-1 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow">
+        <a href="tel:+919959532127" class="inline-flex items-center gap-1 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow">
           <span id="sosBtnText">SOS Call</span>
         </a>
       </div>
@@ -53,10 +51,10 @@
           Choose a service below to offer help or request urgent support. Every request is coordinated directly by our Trust team.
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
-          <button onclick="openModal('blood', 'request')" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow transition" id="heroBloodBtn">
+          <button type="button" onclick="openModal('Blood Donation', 'Request')" id="heroBloodBtn" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow transition cursor-pointer">
             Urgent Blood Request
           </button>
-          <button onclick="openModal('volunteer', 'join')" class="bg-white text-teal-900 hover:bg-teal-50 font-semibold text-sm px-5 py-2.5 rounded-xl shadow transition" id="heroVolunteerBtn">
+          <button type="button" onclick="openModal('Volunteer', 'Join')" id="heroVolunteerBtn" class="bg-white text-teal-900 hover:bg-teal-50 font-semibold text-sm px-5 py-2.5 rounded-xl shadow transition cursor-pointer">
             Join as Volunteer
           </button>
         </div>
@@ -67,7 +65,7 @@
     <section>
       <div class="flex items-center justify-between mb-4">
         <h3 id="servicesHeading" class="text-xl sm:text-2xl font-bold text-slate-900">Our 4 Seva Categories</h3>
-        <span id="twoWayBadge" class="text-xs font-semibold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">Donor ↔️ Receiver</span>
+        <span id="twoWayBadge" class="text-xs font-semibold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">Donor ↔ Receiver</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -84,8 +82,8 @@
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="openModal('blood', 'donate')" class="btn-blood-donate bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-sm py-2.5 rounded-xl border border-rose-200 transition">Donate Blood</button>
-            <button onclick="openModal('blood', 'request')" class="btn-blood-req bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition">Request Blood</button>
+            <button type="button" id="btnBloodDonate" onclick="openModal('Blood Donation', 'Donate')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-sm py-2.5 rounded-xl border border-rose-200 transition cursor-pointer">Donate Blood</button>
+            <button type="button" id="btnBloodReq" onclick="openModal('Blood Donation', 'Request')" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition cursor-pointer">Request Blood</button>
           </div>
         </div>
 
@@ -101,8 +99,8 @@
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="openModal('plantation', 'donate')" class="btn-plant-donate bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-sm py-2.5 rounded-xl border border-emerald-200 transition">Donate Plants</button>
-            <button onclick="openModal('plantation', 'request')" class="btn-plant-req bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition">Request Plants</button>
+            <button type="button" id="btnPlantDonate" onclick="openModal('Plantation', 'Donate')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-sm py-2.5 rounded-xl border border-emerald-200 transition cursor-pointer">Donate Plants</button>
+            <button type="button" id="btnPlantReq" onclick="openModal('Plantation', 'Request')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition cursor-pointer">Request Plants</button>
           </div>
         </div>
 
@@ -118,8 +116,8 @@
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="openModal('books', 'donate')" class="btn-books-donate bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-sm py-2.5 rounded-xl border border-blue-200 transition">Donate Books</button>
-            <button onclick="openModal('books', 'request')" class="btn-books-req bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition">Request Books</button>
+            <button type="button" id="btnBooksDonate" onclick="openModal('Books Donation', 'Donate')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-sm py-2.5 rounded-xl border border-blue-200 transition cursor-pointer">Donate Books</button>
+            <button type="button" id="btnBooksReq" onclick="openModal('Books Donation', 'Request')" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition cursor-pointer">Request Books</button>
           </div>
         </div>
 
@@ -135,8 +133,8 @@
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="openModal('clothes', 'donate')" class="btn-clothes-donate bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm py-2.5 rounded-xl border border-amber-200 transition">Donate Clothes</button>
-            <button onclick="openModal('clothes', 'request')" class="btn-clothes-req bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition">Request Clothes</button>
+            <button type="button" id="btnClothesDonate" onclick="openModal('Clothes Donation', 'Donate')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm py-2.5 rounded-xl border border-amber-200 transition cursor-pointer">Donate Clothes</button>
+            <button type="button" id="btnClothesReq" onclick="openModal('Clothes Donation', 'Request')" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition cursor-pointer">Request Clothes</button>
           </div>
         </div>
 
@@ -165,20 +163,20 @@
   <!-- Footer -->
   <footer class="bg-slate-900 text-slate-300 text-xs py-5 px-4 text-center">
     <p>© 2026 Rajam Sarva Hitha Trust • All Rights Reserved</p>
-    <button onclick="openPrivacy()" class="mt-1 text-teal-400 hover:underline">Privacy Policy</button>
+    <button type="button" onclick="openPrivacy()" class="mt-1 text-teal-400 hover:underline cursor-pointer">Privacy Policy</button>
   </footer>
 
-  <!-- Modal -->
-  <div id="formModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+  <!-- Request / Donate Modal -->
+  <div id="formModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl relative">
-      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      <button type="button" onclick="closeModal()" class="absolute top-3 right-4 text-slate-400 hover:text-slate-700 text-2xl font-bold cursor-pointer">&times;</button>
       <h3 id="modalTitle" class="text-lg font-bold text-slate-900 mb-4">Submit Request</h3>
       <form onsubmit="submitToWhatsApp(event)" class="space-y-3">
         <input id="fName" type="text" required placeholder="Full Name" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
         <input id="fPhone" type="tel" required placeholder="Phone Number" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
         <input id="fLocation" type="text" required placeholder="Area / Village / Hospital" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
         <textarea id="fDetails" rows="3" required placeholder="Details (Blood group / Books / Clothes / Plants)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
-        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow">
+        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow cursor-pointer">
           Send via WhatsApp (+91 99595 32127)
         </button>
       </form>
@@ -186,9 +184,9 @@
   </div>
 
   <!-- Privacy Modal -->
-  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl relative text-sm text-slate-700 space-y-3">
-      <button onclick="document.getElementById('privacyModal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      <button type="button" onclick="closePrivacy()" class="absolute top-3 right-4 text-slate-400 hover:text-slate-700 text-2xl font-bold cursor-pointer">&times;</button>
       <h3 class="text-lg font-bold text-slate-900">Privacy Policy</h3>
       <p>Rajam Sarva Hitha Trust collects name, phone number, and request details solely to coordinate emergency blood donations, plantation drives, and book/clothes donations.</p>
       <p>We never sell, rent, or share personal information with third-party advertisers.</p>
@@ -196,11 +194,11 @@
   </div>
 
   <script>
-    let currentLang = 'en';
-    let currentCategory = '';
-    let currentType = '';
+    var currentLang = 'en';
+    var currentCategory = '';
+    var currentType = '';
 
-    const copy = {
+    var copy = {
       en: {
         siteTitle: 'Rajam Sarva Hitha Trust',
         siteTagline: 'Serving Rajam with Compassion & Transparency',
@@ -212,12 +210,20 @@
         servicesHeading: 'Our 4 Seva Categories',
         catBloodTitle: 'Emergency Blood Donation',
         catBloodDesc: 'Register as a blood donor or raise an urgent blood request for patients in Rajam.',
+        btnBloodDonate: 'Donate Blood',
+        btnBloodReq: 'Request Blood',
         catPlantTitle: 'Plantation',
         catPlantDesc: 'Donate plants/trees or request plantation support for your street, school, or locality.',
+        btnPlantDonate: 'Donate Plants',
+        btnPlantReq: 'Request Plants',
         catBooksTitle: 'Books Donation',
         catBooksDesc: 'Donate new or old school/college books, or request study books for students in need.',
+        btnBooksDonate: 'Donate Books',
+        btnBooksReq: 'Request Books',
         catClothesTitle: 'Clothes Donation',
         catClothesDesc: 'Donate clean new or old clothes, or request clothes for families in need.',
+        btnClothesDonate: 'Donate Clothes',
+        btnClothesReq: 'Request Clothes',
         contactHeading: 'Contact & Connect'
       },
       te: {
@@ -231,29 +237,37 @@
         servicesHeading: 'మా 4 సేవా విభాగాలు',
         catBloodTitle: 'అత్యవసర రక్తదానం',
         catBloodDesc: 'రక్తదాతగా నమోదు చేసుకోండి లేదా అత్యవసర రక్త సహాయం కోరండి.',
+        btnBloodDonate: 'రక్తం దానం చేయండి',
+        btnBloodReq: 'రక్తం కోరండి',
         catPlantTitle: 'మొక్కల పెంపకం (ప్లాంటేషన్)',
         catPlantDesc: 'మొక్కలు దానం చేయండి లేదా మీ వీధి/పాఠశాలలో మొక్కలు నాటడానికి కోరండి.',
+        btnPlantDonate: 'మొక్కలు దానం చేయండి',
+        btnPlantReq: 'మొక్కలు కోరండి',
         catBooksTitle: 'పుస్తకాల దానం',
         catBooksDesc: 'కొత్త/పాత పుస్తకాలు దానం చేయండి లేదా విద్యార్థులకు పుస్తకాలు కోరండి.',
+        btnBooksDonate: 'పుస్తకాలు దానం చేయండి',
+        btnBooksReq: 'పుస్తకాలు కోరండి',
         catClothesTitle: 'దుస్తుల దానం',
         catClothesDesc: 'మంచి స్థితిలో ఉన్న దుస్తులు దానం చేయండి లేదా అవసరమైన వారికి కోరండి.',
+        btnClothesDonate: 'దుస్తులు దానం చేయండి',
+        btnClothesReq: 'దుస్తులు కోరండి',
         contactHeading: 'సంప్రదించండి'
       }
     };
 
     function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'te' : 'en';
-      const t = copy[currentLang];
-      Object.keys(t).forEach(id => {
-        const el = document.getElementById(id);
+      currentLang = (currentLang === 'en') ? 'te' : 'en';
+      var t = copy[currentLang];
+      for (var id in t) {
+        var el = document.getElementById(id);
         if (el) el.textContent = t[id];
-      });
+      }
     }
 
     function openModal(category, type) {
-      currentCategory = category.toUpperCase();
-      currentType = type.toUpperCase();
-      document.getElementById('modalTitle').textContent = ${currentCategory} — ${currentType};
+      currentCategory = category;
+      currentType = type;
+      document.getElementById('modalTitle').textContent = category + ' — ' + type;
       document.getElementById('formModal').classList.remove('hidden');
     }
 
@@ -265,15 +279,19 @@
       document.getElementById('privacyModal').classList.remove('hidden');
     }
 
+    function closePrivacy() {
+      document.getElementById('privacyModal').classList.add('hidden');
+    }
+
     function submitToWhatsApp(e) {
       e.preventDefault();
-      const name = document.getElementById('fName').value.trim();
-      const phone = document.getElementById('fPhone').value.trim();
-      const loc = document.getElementById('fLocation').value.trim();
-      const details = document.getElementById('fDetails').value.trim();
+      var name = document.getElementById('fName').value.trim();
+      var phone = document.getElementById('fPhone').value.trim();
+      var loc = document.getElementById('fLocation').value.trim();
+      var details = document.getElementById('fDetails').value.trim();
 
-      const msg = *Rajam Sarva Hitha Trust*\nCategory: ${currentCategory}\nType: ${currentType}\nName: ${name}\nPhone: ${phone}\nLocation: ${loc}\nDetails: ${details};
-      window.open(https://wa.me/919959532127?text=${encodeURIComponent(msg)}, '_blank');
+      var msg = '*Rajam Sarva Hitha Trust*\nCategory: ' + currentCategory + '\nType: ' + currentType + '\nName: ' + name + '\nPhone: ' + phone + '\nLocation: ' + loc + '\nDetails: ' + details;
+      window.open('https://wa.me/919959532127?text=' + encodeURIComponent(msg), '_blank');
       closeModal();
     }
   </script>
