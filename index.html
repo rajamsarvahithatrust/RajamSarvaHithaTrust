@@ -6,6 +6,7 @@
   <title>Rajam Sarva Hitha Trust — Serving Rajam with Compassion</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
@@ -295,5 +296,10 @@
       closeModal();
     }
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
 </body>
 </html>
