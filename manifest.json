@@ -1,0 +1,25 @@
+{
+  "name": "Rajam Sarva Hitha Trust",
+  "short_name": "RSHT",
+  "description": "Serving Rajam with Compassion & Transparency — Emergency Blood Donation, Plantation, Books & Clothes Donation.",
+  "start_url": "/RajamSarvaHithaTrust/",
+  "scope": "/RajamSarvaHithaTrust/",
+  "display": "standalone",
+  "background_color": "#0f766e",
+  "theme_color": "#0f766e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
